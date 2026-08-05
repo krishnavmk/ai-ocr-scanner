@@ -40,7 +40,7 @@ src/
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/your-username/ai-ocr-scanner.git
+   git clone https://github.com/krishnavmk/ai-ocr-scanner.git
    cd ai-ocr-scanner
    ```
 
