@@ -39,7 +39,8 @@
           "microphonePermission": "Allow AI OCR Scanner to access your microphone for dictation.",
           "speechRecognitionPermission": "Allow AI OCR Scanner to securely recognize your speech."
         }
-      ]
+      ],
+      "expo-sharing"
     ],
     "experiments": {
       "typedRoutes": true,

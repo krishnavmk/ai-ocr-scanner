@@ -7,7 +7,7 @@ import * as ImagePicker from "expo-image-picker";
 
 export const useOCR = () => {
   const router = useRouter();
-  const { setImageUri, setCustomPrompt, setProcessing, setResult, setError, reset } = useOCRStore();
+  const { setImageUri, setCustomPrompt, setProcessing, setResult, setError, reset, addToHistory } = useOCRStore();
 
   const prepareImage = (uri: string) => {
     reset();
@@ -24,7 +24,15 @@ export const useOCR = () => {
       const compressed = await compressImage(uri);
       const result = await processImageWithAI(compressed.base64, customPrompt);
       
-      setResult(result);
+      const historyResult = {
+        ...result,
+        id: Date.now().toString(),
+        timestamp: Date.now(),
+        imageUri: uri
+      };
+      
+      setResult(historyResult);
+      addToHistory(historyResult);
     } catch (err: any) {
       setError(err.message || "An unknown error occurred.");
     }

@@ -13,15 +13,17 @@ export default function RootLayout() {
           headerStyle: {
             backgroundColor: "#fff",
           },
-          headerTintColor: "#000",
+          headerShadowVisible: false, // Removes the bottom border on web/iOS
+          headerTintColor: "#0f172a", // zinc-900
           headerTitleStyle: {
-            fontWeight: "bold",
+            fontWeight: "700",
           },
+          contentStyle: { backgroundColor: "#fff" }
         }}
       >
-        <Stack.Screen name="index" options={{ title: "AI OCR Scanner" }} />
+        <Stack.Screen name="index" options={{ title: "AI Scanner", headerShown: false }} />
         <Stack.Screen name="camera" options={{ title: "Scan Document", presentation: "modal" }} />
-        <Stack.Screen name="result" options={{ title: "Scan Result" }} />
+        <Stack.Screen name="result" options={{ title: "Scan Results", headerBackTitle: "Back" }} />
       </Stack>
     </SafeAreaProvider>
   );

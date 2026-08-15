@@ -11,7 +11,9 @@ An open-source, production-ready React Native application for AI-powered Image-t
 - **📸 Camera & Gallery Support**: Take a photo or pick an existing image using Expo Camera and Image Picker.
 - **⚡ Image Compression**: Automatically compresses images to reduce bandwidth and API latency.
 - **🧠 AI-Powered OCR**: Uses Google Gemini (via OpenRouter) to extract highly accurate text.
-- **📊 Structured JSON Output**: Not just raw text! The AI understands the context and provides structured data (e.g., forms, receipts).
+- **📊 Structured JSON Output**: Not just raw text! The AI understands the context and provides structured data (e.g., forms, receipts, ledgers).
+- **🎤 Voice Dictation**: Customize your AI prompt using voice dictation via `expo-speech-recognition`.
+- **💾 Export Options**: Export your structured data to CSV or PDF (with cross-platform support including Web).
 - **🌓 Dark Mode**: Full Dark Mode support built with NativeWind and Tailwind CSS.
 - **📋 Copy to Clipboard**: Easily copy results for quick sharing.
 - **📱 Clean Architecture**: Separation of concerns using hooks, services, and Zustand for state management.
@@ -75,8 +77,8 @@ src/
 
 - [ ] Add offline OCR support using MLKit fallback.
 - [ ] Support PDF document scanning.
-- [ ] Add history tab for previous scans.
-- [ ] Export to CSV/PDF.
+- [x] Add history tab for previous scans.
+- [x] Export to CSV/PDF.
 
 ## Contributing 🤝
 

@@ -20,7 +20,28 @@ export async function POST(req: Request) {
 
     let instructions = customPrompt && customPrompt.trim().length > 0 
       ? customPrompt 
-      : "Extract the text from this image and return a JSON object with two fields: 'rawText' (a string of all extracted text) and 'structuredData' (a parsed representation of the data, e.g., key-value pairs if it's a form or receipt). If no text is found, return empty fields. Return strictly valid JSON.";
+      : `This is a handwritten milk collection ledger in Kannada. 
+The page contains TWO identical vertical sections side-by-side. You must read the data from BOTH sections.
+For each section, the columns from left to right are:
+1. Temp (Small leftmost column, often empty or scribbled, ignore unless clear)
+2. Member Number (ಸದಸ್ಯರ ಸಂಖ್ಯೆ) - Integer (e.g. 23, 9, 22, 21)
+3. Milk Quantity in Liters (ಹಾಲು ಲೀಟರ್ ಗಳಲ್ಲಿ) - Decimal (e.g. 4.5, 3.0, 1.5)
+4. Fat % - Decimal (e.g. 3.8, 3.9, 4.5)
+5. Amount Rupees (ಮೊತ್ತ ರೂ.) - Integer (e.g. 155, 159)
+6. Amount Paise (ಪೈ) - Integer or hyphen (e.g. 52, -, 12). Treat hyphen as 0.
+
+Carefully extract the data row by row, first from the left section, then the right section. Pay close attention to the decimal points in Quantity and Fat%. Do not invent columns that are not there (e.g. no SNF column).
+
+Return a JSON object with 'rawText' (a string of all extracted text) and 'structuredData'.
+'structuredData' must be an object with an 'entries' array. Each entry should be an object with keys:
+- "member_number" (number)
+- "quantity" (number)
+- "fat_percentage" (number)
+- "amount_rupees" (number)
+- "amount_paise" (number)
+- "total_amount" (number, which is rupees + paise/100)
+
+Return strictly valid JSON without any markdown formatting.`;
 
     const response = await axios.post(
       "https://openrouter.ai/api/v1/chat/completions",
